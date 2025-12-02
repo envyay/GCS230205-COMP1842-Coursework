@@ -6,13 +6,18 @@ global.User = require('./api/models/userModel');
 const authRoutes = require('./api/routes/authRoutes');
 global.Vocab = require('./api/models/vocabModel');
 const vocabRoutes = require('./api/routes/vocabRoutes');
+require('dotenv').config();
 
+
+const app = express();
 mongoose.Promise = global.Promise;
-mongoose.connect('mongodb+srv://annvgcs230205_db_user:0903908405A%40n@an.tjtpxxi.mongodb.net/?appName=an', 
+mongoose.connect(process.env.MONGO_URL, 
     {useNewUrlParser: true,}
 );
 const port = process.env.PORT || 3000;
-const app = express();
+app.listen(port, () => {
+  console.log("Server is running on", port);
+});
 app.use(cors());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
@@ -22,7 +27,7 @@ Router(app);
 function Router(app) {
     vocabRoutes(app);
 }
-app.listen(port);
+
 app.use((req, res) => {
     res.status(404).send({ url: `${req.originalUrl} not found` });
 });
