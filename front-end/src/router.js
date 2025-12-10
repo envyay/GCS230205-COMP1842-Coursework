@@ -1,0 +1,59 @@
+import Vue from 'vue';
+import Router from 'vue-router';
+import Words from './views/Words.vue';
+import New from './views/New.vue';
+import Show from './views/Show.vue';
+import Edit from './views/Edit.vue';
+import Test from './views/Test.vue';
+import SignIn from './views/SignIn.vue';
+import SignUp from './views/SignUp.vue';
+
+Vue.use(Router);
+
+export default new Router({
+    mode: 'history',
+    base: process.env.BASE_URL,
+    linkActiveClass: 'active',
+    routes: [
+        {
+            path: '/',
+            name: 'words',
+            component: Words,
+        },
+        {
+            path: '/words',
+            name: 'words',
+            component: Words,
+        },
+        {
+            path: '/words/new',
+            name: 'new',
+            component: New,
+        },
+        {
+            path: '/words/:id',
+            name: 'show',
+            component: Show,
+        },
+        {
+            path: '/words/:id/edit',
+            name: 'edit',
+            component: Edit,
+        },
+        {
+            path: '/test',
+            name: 'test',
+            component: Test,
+        },
+        {
+            path: '/signup',
+            name: 'signup',
+            component: SignUp,
+        },
+        {
+            path: '/signin',
+            name: 'signin',
+            component: SignIn,
+        }
+    ],
+});
